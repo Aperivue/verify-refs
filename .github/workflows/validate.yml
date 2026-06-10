@@ -1,0 +1,35 @@
+name: Validate skill
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate marketplace.json + SKILL.md frontmatter
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          from pathlib import Path
+          mk = json.load(open(".claude-plugin/marketplace.json"))
+          assert mk["plugins"], "no plugins"
+          for p in mk["plugins"]:
+              for s in p["skills"]:
+                  slug = s.removeprefix("./skills/")
+                  assert (Path("skills") / slug / "SKILL.md").is_file(), f"missing {{slug}}/SKILL.md"
+                  txt = (Path("skills") / slug / "SKILL.md").read_text(encoding="utf-8")
+                  assert txt.startswith("---"), "SKILL.md missing frontmatter"
+          print("OK: marketplace + SKILL.md valid")
+          PY
+      - name: Run bundled skill tests
+        run: |
+          shopt -s nullglob
+          for t in skills/*/tests/*.sh; do echo "== $t =="; bash "$t"; done

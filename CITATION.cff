@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this skill in your research, please cite it as below."
+type: software
+title: "verify-refs: a MedSci Skills hero skill"
+abstract: >-
+  Catch fabricated and mismatched citations before peer review — audit-only reference verification against PubMed and CrossRef. A standalone mirror of the `verify-refs` skill from MedSci Skills (https://github.com/Aperivue/medsci-skills).
+authors:
+  - family-names: Nam
+    given-names: Yoojin
+    affiliation: "Department of Radiology and Research Institute of Radiology, University of Ulsan College of Medicine, Asan Medical Center, Seoul, Republic of Korea"
+    orcid: "https://orcid.org/0000-0001-8565-1360"
+repository-code: "https://github.com/Aperivue/verify-refs"
+url: "https://github.com/Aperivue/verify-refs"
+license: MIT
+version: "4.0.0"
+date-released: "2026-06-10"
+doi: "10.5281/zenodo.20155321"

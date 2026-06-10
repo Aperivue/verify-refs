@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "verify-refs",
+  "description": "Catch fabricated and mismatched citations before peer review — audit-only reference verification against PubMed and CrossRef.",
+  "owner": {
+    "name": "Aperivue"
+  },
+  "plugins": [
+    {
+      "name": "verify-refs",
+      "description": "Catch fabricated and mismatched citations before peer review — audit-only reference verification against PubMed and CrossRef.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/verify-refs"
+      ]
+    }
+  ]
+}
